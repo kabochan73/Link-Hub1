@@ -81,7 +81,7 @@ export default function Login() {
 
             <Modal show={showRegister} onClose={() => setShowRegister(false)}>
                 <form onSubmit={submitRegister} className="space-y-4">
-                    <h2 className="text-xl font-bold">新規登録</h2>
+                    <h2 className="text-xl font-bold text-gray-900">新規登録</h2>
 
                     <div>
                         <label className="block text-sm">名前</label>
@@ -89,7 +89,7 @@ export default function Login() {
                             type="text"
                             value={register.data.name}
                             onChange={(e) => register.setData('name', e.target.value)}
-                            className="w-full rounded border px-2 py-1"
+                            className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none"
                         />
                         {register.errors.name && (
                             <p className="text-sm text-red-600">{register.errors.name}</p>
@@ -102,7 +102,7 @@ export default function Login() {
                             type="password"
                             value={register.data.password}
                             onChange={(e) => register.setData('password', e.target.value)}
-                            className="w-full rounded border px-2 py-1"
+                            className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none"
                         />
                         {register.errors.password && (
                             <p className="text-sm text-red-600">{register.errors.password}</p>
@@ -117,14 +117,14 @@ export default function Login() {
                             onChange={(e) =>
                                 register.setData('password_confirmation', e.target.value)
                             }
-                            className="w-full rounded border px-2 py-1"
+                            className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none"
                         />
                     </div>
 
                     <button
                         type="submit"
                         disabled={register.processing}
-                        className="w-full rounded bg-blue-600 py-2 text-white"
+                        className="w-full rounded-lg bg-indigo-600 py-2 font-medium text-white transition-colors hover:bg-indigo-500"
                     >
                         登録
                     </button>
