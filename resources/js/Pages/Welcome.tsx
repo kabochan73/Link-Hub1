@@ -7,16 +7,21 @@ export default function Welcome() {
             <p className="mt-4 max-w-md text-gray-600">
                 増えすぎたブックマークを、カテゴリーごとにまとめて管理。
                 <br />
-                Chromeのブックマークから、カテゴリーページ経由で目的のリンクへ。
+                Chromeのブックマークから、
+                <br />
+                カテゴリーページ経由で目的のリンクへ。
             </p>
 
             <div className="mt-8 flex gap-4">
-                <Link href="/login" className="rounded bg-blue-600 px-6 py-2 text-white">
+                <Link
+                    href="/login"
+                    className="rounded-lg bg-indigo-600 px-6 py-2 font-medium text-white transition-colors hover:bg-indigo-500"
+                >
                     ログイン
                 </Link>
                 <Link
-                    href="/login"
-                    className="rounded border border-gray-300 px-6 py-2 text-gray-700"
+                    href="/register"
+                    className="rounded-lg border border-gray-600 px-6 py-2 font-medium text-gray-700 transition-colors hover:bg-gray-100"
                 >
                     新規登録
                 </Link>

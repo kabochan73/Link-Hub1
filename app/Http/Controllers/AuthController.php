@@ -19,6 +19,11 @@ class AuthController extends Controller
         return Inertia::render('Login');
     }
 
+    public function showRegister(): Response
+    {
+        return Inertia::render('Register');
+    }
+
     public function register(RegisterRequest $request): RedirectResponse
     {
         $user = User::create([
