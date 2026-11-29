@@ -30,8 +30,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        // TODO: Phase 4でcategories.indexができたら差し替える
-        return redirect()->route('top');
+        return redirect()->route('categories.index');
     }
 
     public function login(LoginRequest $request): RedirectResponse
@@ -44,8 +43,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        // TODO: Phase 4でcategories.indexができたら差し替える
-        return redirect()->intended(route('top'));
+        return redirect()->intended(route('categories.index'));
     }
 
     public function logout(Request $request): RedirectResponse
