@@ -1,5 +1,6 @@
 import { router } from '@inertiajs/react';
 import { useState, type FormEvent } from 'react';
+import Icon, { ICONS } from '../../Components/Icon';
 import LinkCard from '../../Components/LinkCard';
 import Modal from '../../Components/Modal';
 import AuthenticatedLayout from '../../Layouts/AuthenticatedLayout';
@@ -79,18 +80,29 @@ export default function Show({ categories, category }: Props) {
     return (
         <AuthenticatedLayout categories={categories} currentCategoryId={category?.id}>
             {!category ? (
-                <p className="text-gray-500">カテゴリーを作成しましょう</p>
+                <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-gray-300 py-16 text-center">
+                    <Icon path={ICONS.link} className="size-8 text-gray-400" />
+                    <p className="mt-3 text-gray-500">カテゴリーを作成しましょう</p>
+                </div>
             ) : (
                 <>
-                    <div className="mb-4 flex items-center justify-between">
-                        <h1 className="text-xl font-bold">{category.name}</h1>
-                        <button type="button" onClick={openCreate} className="text-sm text-blue-600">
-                            + リンクを追加
+                    <div className="mb-6 flex items-center justify-between">
+                        <h1 className="text-2xl font-bold text-gray-900">{category.name}</h1>
+                        <button
+                            type="button"
+                            onClick={openCreate}
+                            className="flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+                        >
+                            <Icon path={ICONS.plus} className="size-4" />
+                            リンクを追加
                         </button>
                     </div>
 
                     {category.links.length === 0 ? (
-                        <p className="text-gray-500">リンクを登録しましょう</p>
+                        <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-gray-300 py-16 text-center">
+                            <Icon path={ICONS.link} className="size-8 text-gray-400" />
+                            <p className="mt-3 text-gray-500">リンクを登録しましょう</p>
+                        </div>
                     ) : (
                         <ul className="space-y-2">
                             {category.links.map((link) => (
@@ -108,21 +120,24 @@ export default function Show({ categories, category }: Props) {
 
             <Modal show={showCreate} onClose={() => setShowCreate(false)}>
                 <form onSubmit={submitCreate} className="space-y-3">
-                    <h3 className="font-bold">リンクを追加</h3>
+                    <h3 className="font-bold text-gray-900">リンクを追加</h3>
                     <input
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
                         placeholder="タイトル"
-                        className="w-full rounded border px-2 py-1"
+                        className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                         autoFocus
                     />
                     <input
                         value={url}
                         onChange={(e) => setUrl(e.target.value)}
                         placeholder="https://..."
-                        className="w-full rounded border px-2 py-1"
+                        className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                     />
-                    <button type="submit" className="w-full rounded bg-blue-600 py-2 text-white">
+                    <button
+                        type="submit"
+                        className="w-full rounded-lg bg-blue-600 py-2 font-medium text-white transition-colors hover:bg-blue-700"
+                    >
                         追加
                     </button>
                 </form>
@@ -130,21 +145,24 @@ export default function Show({ categories, category }: Props) {
 
             <Modal show={editing !== null} onClose={() => setEditing(null)}>
                 <form onSubmit={submitEdit} className="space-y-3">
-                    <h3 className="font-bold">リンクを編集</h3>
+                    <h3 className="font-bold text-gray-900">リンクを編集</h3>
                     <input
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
                         placeholder="タイトル"
-                        className="w-full rounded border px-2 py-1"
+                        className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                         autoFocus
                     />
                     <input
                         value={url}
                         onChange={(e) => setUrl(e.target.value)}
                         placeholder="https://..."
-                        className="w-full rounded border px-2 py-1"
+                        className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                     />
-                    <button type="submit" className="w-full rounded bg-blue-600 py-2 text-white">
+                    <button
+                        type="submit"
+                        className="w-full rounded-lg bg-blue-600 py-2 font-medium text-white transition-colors hover:bg-blue-700"
+                    >
                         保存
                     </button>
                 </form>
