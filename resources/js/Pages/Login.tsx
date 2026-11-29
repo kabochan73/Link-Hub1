@@ -1,52 +1,135 @@
 import { useForm } from '@inertiajs/react';
-import type { FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
+import Modal from '../Components/Modal';
 
 export default function Login() {
-    const { data, setData, post, processing, errors } = useForm({
+    const [showRegister, setShowRegister] = useState(false);
+
+    const login = useForm({
         name: '',
         password: '',
     });
 
-    const submit = (e: FormEvent) => {
+    const register = useForm({
+        name: '',
+        password: '',
+        password_confirmation: '',
+    });
+
+    const submitLogin = (e: FormEvent) => {
         e.preventDefault();
-        post('/login');
+        login.post('/login');
+    };
+
+    const submitRegister = (e: FormEvent) => {
+        e.preventDefault();
+        register.post('/register', {
+            onSuccess: () => setShowRegister(false),
+        });
     };
 
     return (
         <div className="flex min-h-screen items-center justify-center bg-gray-50">
-            <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded border bg-white p-6">
+            <form
+                onSubmit={submitLogin}
+                className="w-full max-w-sm space-y-4 rounded border bg-white p-6"
+            >
                 <h1 className="text-xl font-bold">ログイン</h1>
 
                 <div>
                     <label className="block text-sm">名前</label>
                     <input
                         type="text"
-                        value={data.name}
-                        onChange={(e) => setData('name', e.target.value)}
+                        value={login.data.name}
+                        onChange={(e) => login.setData('name', e.target.value)}
                         className="w-full rounded border px-2 py-1"
                     />
-                    {errors.name && <p className="text-sm text-red-600">{errors.name}</p>}
+                    {login.errors.name && (
+                        <p className="text-sm text-red-600">{login.errors.name}</p>
+                    )}
                 </div>
 
                 <div>
                     <label className="block text-sm">パスワード</label>
                     <input
                         type="password"
-                        value={data.password}
-                        onChange={(e) => setData('password', e.target.value)}
+                        value={login.data.password}
+                        onChange={(e) => login.setData('password', e.target.value)}
                         className="w-full rounded border px-2 py-1"
                     />
-                    {errors.password && <p className="text-sm text-red-600">{errors.password}</p>}
+                    {login.errors.password && (
+                        <p className="text-sm text-red-600">{login.errors.password}</p>
+                    )}
                 </div>
 
                 <button
                     type="submit"
-                    disabled={processing}
+                    disabled={login.processing}
                     className="w-full rounded bg-blue-600 py-2 text-white"
                 >
                     ログイン
                 </button>
+
+                <button
+                    type="button"
+                    onClick={() => setShowRegister(true)}
+                    className="w-full text-sm text-gray-500"
+                >
+                    新規登録はこちら
+                </button>
             </form>
+
+            <Modal show={showRegister} onClose={() => setShowRegister(false)}>
+                <form onSubmit={submitRegister} className="space-y-4">
+                    <h2 className="text-xl font-bold">新規登録</h2>
+
+                    <div>
+                        <label className="block text-sm">名前</label>
+                        <input
+                            type="text"
+                            value={register.data.name}
+                            onChange={(e) => register.setData('name', e.target.value)}
+                            className="w-full rounded border px-2 py-1"
+                        />
+                        {register.errors.name && (
+                            <p className="text-sm text-red-600">{register.errors.name}</p>
+                        )}
+                    </div>
+
+                    <div>
+                        <label className="block text-sm">パスワード</label>
+                        <input
+                            type="password"
+                            value={register.data.password}
+                            onChange={(e) => register.setData('password', e.target.value)}
+                            className="w-full rounded border px-2 py-1"
+                        />
+                        {register.errors.password && (
+                            <p className="text-sm text-red-600">{register.errors.password}</p>
+                        )}
+                    </div>
+
+                    <div>
+                        <label className="block text-sm">パスワード(確認)</label>
+                        <input
+                            type="password"
+                            value={register.data.password_confirmation}
+                            onChange={(e) =>
+                                register.setData('password_confirmation', e.target.value)
+                            }
+                            className="w-full rounded border px-2 py-1"
+                        />
+                    </div>
+
+                    <button
+                        type="submit"
+                        disabled={register.processing}
+                        className="w-full rounded bg-blue-600 py-2 text-white"
+                    >
+                        登録
+                    </button>
+                </form>
+            </Modal>
         </div>
     );
 }
