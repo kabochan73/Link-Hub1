@@ -6,6 +6,8 @@ export const ICONS = {
     trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
     logout: 'M15 17l5-5-5-5M20 12H9M13 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7',
     link: 'M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8',
+    bookmark: 'M6 4a1 1 0 0 0-1 1v15l7-3 7 3V5a1 1 0 0 0-1-1H6z',
+    folder: 'M4 7a2 2 0 0 1 2-2h3.5l1.5 2H18a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z',
 };
 
 export default function Icon({ path, ...props }: SVGProps<SVGSVGElement> & { path: string }) {
