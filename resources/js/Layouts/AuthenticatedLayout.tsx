@@ -14,7 +14,7 @@ type Props = {
 
 export default function AuthenticatedLayout({ categories, currentCategoryId, children }: Props) {
     return (
-        <div className="flex min-h-screen bg-gray-50">
+        <div className="flex min-h-screen bg-gray-200">
             <Sidebar categories={categories} currentCategoryId={currentCategoryId} />
             <main className="flex-1 p-6">{children}</main>
         </div>

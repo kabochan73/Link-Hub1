@@ -87,7 +87,7 @@ export default function Show({ categories, category }: Props) {
             ) : (
                 <>
                     <div className="mb-6 flex items-center justify-between">
-                        <h1 className="text-2xl font-bold text-gray-900">{category.name}</h1>
+                        <h1 className="text-5xl font-bold text-gray-900">{category.name}</h1>
                         <button
                             type="button"
                             onClick={openCreate}
@@ -104,7 +104,7 @@ export default function Show({ categories, category }: Props) {
                             <p className="mt-3 text-gray-500">リンクを登録しましょう</p>
                         </div>
                     ) : (
-                        <ul className="space-y-2">
+                        <ul className="grid grid-cols-2 gap-3">
                             {category.links.map((link) => (
                                 <LinkCard
                                     key={link.id}
